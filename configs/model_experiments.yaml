@@ -1,0 +1,14 @@
+random_seed: 42
+selection: validation_pooled_mse
+feature_sets:
+  F1: [proxy_mktcap, proxy_book_value_to_total_mktcap_mrq, proxy_momentum_21]
+  F2_extra: [proxy_net_profit_to_total_mktcap_ttm, proxy_dividendyield2, proxy_momentum_academic_252_21, proxy_total_vol_21, proxy_total_vol_63, proxy_idios_vol_capm_252, proxy_market_beta_252, proxy_net_profit_to_book_value_ttm, proxy_return_on_invested_capital_ttm, proxy_asset_growth_mrq]
+  F3_extra: [proxy_illiq_252, proxy_turnover_252, proxy_amount_21, proxy_abnormal_turnover_21, proxy_liquidity_shock_21_252, proxy_zero_return_ratio_252]
+models:
+  OLS: {feature_sets: [F1, F2, F3], grid: {}, fixed: {}}
+  Ridge: {feature_sets: [F2, F3], grid: {alpha: [100, 10, 1, 0.1, 0.01]}, fixed: {}}
+  Lasso: {feature_sets: [F2, F3], grid: {alpha: [0.01, 0.001, 0.0001, 0.00001]}, fixed: {max_iter: 10000}}
+  Huber: {feature_sets: [F2, F3], grid: {alpha: [0.01, 0.0001], epsilon: [2, 1.5, 1.35]}, fixed: {max_iter: 1000}}
+  PLS: {feature_sets: [F2, F3], grid: {n_components: [1, 2, 3, 5, 8]}, fixed: {scale: false}}
+  RF: {feature_sets: [F2, F3], grid: {max_depth: [3, 6, 10], min_samples_leaf: [200, 50]}, fixed: {n_estimators: 100, max_features: 1.0, n_jobs: 1}}
+  GBRT: {feature_sets: [F2, F3], grid: {n_estimators: [100, 200], max_depth: [2, 3], learning_rate: [0.03, 0.1]}, fixed: {min_samples_leaf: 50}}

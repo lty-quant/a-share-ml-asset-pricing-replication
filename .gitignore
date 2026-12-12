@@ -1,0 +1,44 @@
+# Licensed/local data and generated outputs
+/data/*
+!/data/README.md
+/outputs/
+/logs/
+
+# Data and binary artifacts
+*.parquet
+*.pkl
+*.pickle
+*.xlsx
+*.xls
+*.feather
+*.arrow
+*.joblib
+*.npz
+*.npy
+*.pdf
+*.log
+*.jsonl
+*.zip
+*.7z
+*.csv
+!tests/
+!tests/fixtures/
+!tests/fixtures/**/*.csv
+
+# Credentials and local environments
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.token
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.pytest_tmp/
