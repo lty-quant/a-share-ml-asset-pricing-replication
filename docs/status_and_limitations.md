@@ -1,24 +1,25 @@
 # Project Status and Limitations
 
-**Status date: 2026-12-12**
+**Status date: 2026-12-13 — V1 completed and frozen.**
 
-## Progress
+All four research batches and Task 12 have passed the project's documented acceptance process. The final local research report and reproducibility package are complete. V2 has not been initiated.
 
-- Historical data availability, point-in-time universe reconstruction and exploratory data analysis: completed and independently reviewed.
-- Feature/label engineering, temporal validation, model training and OOS evaluation: completed and independently reviewed.
-- Monthly portfolio evaluation: formal run completed with a 174-month CSI 300 total-return benchmark series; local consistency checks passed. Independent review is pending.
-- Robustness, market-cap heterogeneity and reference-paper comparison: formal run and local checks completed. Independent review is pending.
-- Final consolidated research report: not yet completed.
+| Module | Status |
+|---|---|
+| Data availability, PIT universe and EDA | Completed |
+| Feature/label engineering, temporal validation and model training | Completed |
+| OOS evaluation and statistical inference | Completed |
+| Monthly portfolio evaluation and CSI 300 total-return benchmark | Completed with coverage limitations |
+| Robustness, size heterogeneity and reference-paper comparison | Completed |
+| Final report and local reproducibility package | Completed; private inputs and outputs excluded from the public release |
 
 ## Interpretation limits
 
-1. **Incomplete stock-month labels.** Some holding-period returns remain unavailable because delisting recovery, suspension valuation or adjustment-chain evidence is insufficient. These labels are not imputed.
-2. **Portfolio coverage.** Because some constituent returns are unavailable, certain decile portfolios do not have a continuous full-window return path. Do not report full-window annualized performance or Sharpe for a strategy with gaps.
-3. **Benchmark distinction.** The CSI 300 total-return benchmark has a complete endpoint series, but that does not make the strategy portfolios complete and does not imply strategy outperformance.
-4. **Feature proxies.** Some liquidity fields are conceptually related to the reference paper but are not exact one-to-one replications of its variables.
-5. **Model specification differences.** The available feature dimensions, GBRT loss configuration and RF feature-sampling choices differ from the reference paper. The project is therefore described as a structured replication and extension, not an exact reproduction.
-6. **Subgroup findings.** Market-cap subgroup comparisons are descriptive/exploratory unless explicitly covered by the prespecified inferential protocol. They should not be interpreted as causal effects.
+1. Some holding-period returns remain unavailable because delisting recovery, suspension valuation or adjustment-chain evidence is insufficient. These labels are not imputed.
+2. Incomplete portfolio paths do not support full-window annualized performance or Sharpe; complete benchmark coverage does not remove strategy coverage gaps.
+3. Some liquidity characteristics are proxies rather than exact reproductions of the reference paper's variables. Financial-information availability and historical status evidence retain limitations.
+4. Feature dimensions, GBRT loss, RF feature sampling and grids differ from the reference paper.
+5. H3/H4/H6 are descriptive, and H6 was approved after inspecting the main OOS results. Training-set fit metrics and fitted models were not saved.
+6. V1 completion does not imply every hypothesis was supported.
 
-## Preliminary research interpretation
-
-The current subgroup analysis does not reproduce a general tree-model advantage over linear models in the local sample. Liquidity-feature increments vary across market-cap groups. These are project findings from the current local run and remain subject to the independent review process; no observation-level outputs are distributed here.
+See [final research summary](final_report.md) for the conclusions. No licensed input, row-level result or private reproducibility archive is distributed.

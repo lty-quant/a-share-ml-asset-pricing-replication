@@ -2,62 +2,59 @@
 
 **English title:** A-Share Return Prediction and Machine Learning Asset Pricing: A Paper Replication Study
 
-> Public research-code release · 2026-12-12 · Research in progress
+> **V1 completed · 2026-12-13** | Public research-code release | [Final research summary](docs/final_report.md)
 
-## 项目简介
+本项目以 Leippold, Wang & Zhou (2022), [Machine Learning in the Chinese Stock Market](https://doi.org/10.1016/j.jfineco.2021.08.017) 为参考，围绕沪深 A 股月度超额收益预测，构建历史可投资股票池，比较线性与非线性模型，并检验流动性特征、样本外预测及组合经济价值。项目为部分复现与扩展，而非对原论文的逐项精确复制。
 
-本项目以 *Machine Learning in the Chinese Stock Market* 为主要参考，围绕沪深 A 股月度超额收益预测，构建历史可投资股票池、设计分层特征方案、比较线性与非线性模型，并评估样本外预测表现及其投资组合应用。
+## 研究流程
 
-项目重点是建立一套具有明确时间边界、数据准入规则、样本外评价和统计推断的实证研究流程，而不是单纯追求某个模型的回测收益。
-
-## 研究流程与方法
-
-- **历史股票池与 PIT 对齐：** 保留历史退市标的，处理上市年限、ST 状态、停复牌状态及财务信息可得时点。
-- **特征与标签：** 构建 F1/F2/F3 分层特征方案；以月度个股超额收益作为预测目标，对无法核实的收益标签保留缺失原因。
-- **时间序列验证：** 使用扩展窗口、固定三年验证区间和逐年样本外预测；填补及标准化参数仅在训练折估计。
-- **模型比较：** OLS、Ridge、Lasso、Huber、PLS、Random Forest、GBRT，共 15 组模型—特征配置。
-- **样本外评价：** OOS R²、MSE、MAE、IC、Rank IC；结合 Newey–West HAC 与 Holm 多重检验校正。
-- **组合与稳健性：** 预测排序十分组、等权/市值加权、交易成本敏感性、沪深 300 全收益基准、市值异质性和跨时期比较。
-
-## 当前进度
-
-截至 2026-12-12：
-
-| 模块 | 当前状态 |
+| 阶段 | 方法 |
 |---|---|
-| 数据可得性、历史股票池与 EDA | 已完成并通过独立验收 |
-| 特征与标签、时间验证、模型训练 | 已完成并通过独立验收 |
-| 样本外评价与统计推断 | 已完成并通过独立验收 |
-| 月度组合与 H00300 全收益基准 | 已完成正式运行及本地自检，等待独立验收 |
-| 稳健性、市值异质性与论文对照 | 已完成正式运行及本地自检，等待独立验收 |
-| 最终研究报告 | 尚未完成 |
+| 数据与股票池 | 历史证券名录、上市年限、ST/停复牌状态、退市前观测、PIT 对齐 |
+| 特征与标签 | 19 项特征代理，F1/F2/F3 嵌套特征集，次月超额收益 |
+| 模型训练 | OLS、Ridge、Lasso、Huber、PLS、Random Forest、GBRT；15 组配置 |
+| 时间验证 | 扩展训练窗、固定 36 个月验证窗、逐年样本外预测；225 个模型年度折 |
+| 模型评价 | OOS R²、MSE、MAE、IC、Rank IC；Newey–West HAC 与 Holm 校正 |
+| 组合与稳健性 | 十分组、等权/市值加权、换手与五档交易成本、市值异质性、分期对照 |
 
-组合结果存在真实的数据覆盖限制：部分股票月的停牌估值、退市回收或复权链无法充分核实。因此，策略组合并非所有月份都能形成连续净值；对存在缺口的组合不报告跨缺口的全窗年化收益或 Sharpe。指数基准完整不等于策略组合完整，也不构成策略优于基准的证据。
+## V1 研究结论
 
-## 数据与复现说明
+- 样本外测试期为 2012-01 至 2026-06，共 174 个收益月。
+- 当前特征空间与冻结模型配置下，证据不支持复杂模型普遍优于 OLS。
+- 流动性代理对部分线性模型提供显著增量预测信息；市值分组结果显示小市值组的增量更突出，但属于描述性证据。
+- 后论文时期预测指标整体改善，不能据此推断未来表现。
+- 组合核算和沪深 300 全收益基准已完成；由于部分持仓期收益无法核实，证据不足以判断全期经济价值，不能宣称策略跑赢指数。
 
-本仓库只发布研究代码、配置、方法说明和合成单元测试样例。**不包含 CSMAR 原始数据、教师因子库、逐笔/日行情、股票月度面板、OOS 预测、组合权重、收益明细或其他数据衍生文件。**
+完整的研究问题、结果解释与限制见 [V1 最终研究摘要](docs/final_report.md)。
 
-完整运行需要使用者自行取得合法授权的数据，并按 docs/data_requirements.md 准备本地输入。没有相应数据时，仓库中的单元测试仍可运行，但不能据此声称完整复现了实证结果。
+## 项目状态
 
-安装依赖并运行单元测试：
+截至 2026-12-13，V1 的数据、建模、统计推断、组合、稳健性分析以及最终报告和本地复现交付均已完成并通过项目验收。V1 已冻结；V2 尚未启动。结项不等同于所有研究假设均获得支持。
 
-    python -m pip install -r requirements.txt
-    python -m pytest -q
+## 快速开始
 
-## AI 协作说明
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
 
-研究过程中使用 AI 工具辅助研究思路探索、代码实现、调试和文档整理；研究口径、数据准入、时间切分、实验核验与结果解释均需结合项目规则和测试证据审查。
+单元测试使用合成样例，验证核心研究逻辑。完整实证运行需要合法取得原始数据及本地审计输入，详见 [数据要求](docs/data_requirements.md) 和 [复现说明](docs/reproducibility.md)。
 
-## 许可
+## 项目文档
 
-本仓库原创代码按 MIT License 发布。该许可**不覆盖**第三方论文、CSMAR 或其他数据供应商的数据、数据字典及其衍生数据；使用者需自行遵守相应授权条款。
+- [研究设计](docs/research_design.md)
+- [研究方法](docs/methodology.md)
+- [数据要求](docs/data_requirements.md)
+- [复现说明](docs/reproducibility.md)
+- [最终研究摘要](docs/final_report.md)
+- [状态及局限](docs/status_and_limitations.md)
 
-本项目仅用于研究与学习，不构成投资建议。
+## Publication scope and license
 
-更多信息见 docs/ 下的研究设计、方法、数据要求、进度限制与复现说明。
-## 公开仓库与发布范围
+This is a curated public source-code release of the completed V1 study, not a mirror of the private research workspace. It contains the core empirical pipeline, configuration, synthetic tests and documentation. The original licensed datasets, proprietary factor library, observation-level outputs, fitted model artifacts, internal reports and final local reproducibility archive are not distributed. The public summary reports research interpretations rather than redistributing data tables.
 
-GitHub: https://github.com/lty-quant/a-share-ml-asset-pricing-replication
+The MIT license applies to the original code only, not to third-party papers or licensed datasets. Full empirical reproduction requires independently licensed inputs.
 
-本仓库是从私有研究工作目录整理出的公开代码版本，包含核心研究流水线、配置、方法文档和合成单元测试；数据源探测脚本、内部批次调度工具及内部验收报告不在公开范围内，因此它不是对本地研究目录的逐文件镜像。
+AI tools were used for research exploration, coding, debugging and documentation; research decisions, methodological checks and result verification remain central to the workflow.
+
+For research and education; not investment advice.
